@@ -1,0 +1,196 @@
+2026-08-12 17:13:16 [INF] User profile is available. Using 'C:\Users\Adicipta\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-08-12 17:13:16 [INF] Now listening on: http://localhost:5134
+2026-08-12 17:13:16 [INF] Application started. Press Ctrl+C to shut down.
+2026-08-12 17:13:16 [INF] Hosting environment: Development
+2026-08-12 17:13:16 [INF] Content root path: C:\training\cinebook\CineBookApp\CineBookApplication
+2026-08-12 17:13:18 [INF] Request starting HTTP/1.1 GET http://localhost:5134/swagger/index.html - null null
+2026-08-12 17:13:18 [INF] Request starting HTTP/1.1 GET http://localhost:5134/_vs/browserLink - null null
+2026-08-12 17:13:18 [INF] Request finished HTTP/1.1 GET http://localhost:5134/swagger/index.html - 200 null text/html;charset=utf-8 314.0721ms
+2026-08-12 17:13:18 [INF] Request starting HTTP/1.1 GET http://localhost:5134/_framework/aspnetcore-browser-refresh.js - null null
+2026-08-12 17:13:18 [INF] Request finished HTTP/1.1 GET http://localhost:5134/_framework/aspnetcore-browser-refresh.js - 200 16523 application/javascript; charset=utf-8 8.5113ms
+2026-08-12 17:13:18 [INF] Request finished HTTP/1.1 GET http://localhost:5134/_vs/browserLink - 200 null text/javascript; charset=UTF-8 42.1291ms
+2026-08-12 17:13:18 [INF] Request starting HTTP/1.1 GET http://localhost:5134/swagger/v1/swagger.json - null null
+2026-08-12 17:13:18 [INF] Request finished HTTP/1.1 GET http://localhost:5134/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 22.7483ms
+2026-08-12 17:13:43 [INF] Request starting HTTP/1.1 POST http://localhost:5134/api/auth/login - application/json 65
+2026-08-12 17:13:43 [WRN] Failed to determine the https port for redirect.
+2026-08-12 17:13:43 [INF] CORS policy execution successful.
+2026-08-12 17:13:43 [INF] Executing endpoint 'CineBookApplication.Controllers.AuthController.Login (CineBookApplication)'
+2026-08-12 17:13:43 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(CineBookApplication.DTOs.LoginRequest) on controller CineBookApplication.Controllers.AuthController (CineBookApplication).
+2026-08-12 17:13:45 [INF] Executed DbCommand (30ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."EMAIL", u."NAMA", u."PASSWORD"
+FROM "USER" AS u
+2026-08-12 17:13:45 [INF] Executing OkObjectResult, writing value of type 'CineBookApplication.DTOs.LoginResponse'.
+2026-08-12 17:13:45 [INF] Executed action CineBookApplication.Controllers.AuthController.Login (CineBookApplication) in 2000.2061ms
+2026-08-12 17:13:45 [INF] Executed endpoint 'CineBookApplication.Controllers.AuthController.Login (CineBookApplication)'
+2026-08-12 17:13:45 [INF] Request finished HTTP/1.1 POST http://localhost:5134/api/auth/login - 200 null application/json; charset=utf-8 2232.0834ms
+2026-08-12 17:14:20 [INF] Request starting HTTP/1.1 POST http://localhost:5134/api/bookings - application/json 95
+2026-08-12 17:14:20 [INF] Executing endpoint 'CineBookApplication.Controllers.BookingsController.CreateBooking (CineBookApplication)'
+2026-08-12 17:14:20 [INF] Route matched with {action = "CreateBooking", controller = "Bookings"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateBooking(CineBookApplication.DTOs.CreateBookingRequest) on controller CineBookApplication.Controllers.BookingsController (CineBookApplication).
+2026-08-12 17:14:20 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."SCHEDULE_ID", s."SEAT_NUMBER", s."IS_AVAILABLE"
+FROM "SEAT" AS s
+2026-08-12 17:14:20 [INF] Executed DbCommand (23ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?', @p2='?' (DbType = Decimal), @p3='?' (DbType = Int32), @p4='?' (DbType = Int64), @p8='?' (DbType = Int64), @p5='?' (DbType = Int64), @p6='?', @p7='?' (DbType = Boolean)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "BOOKING" ("SCHEDULE_ID", "STATUS", "TOTAL_PRICE", "TOTAL_TICKETS", "USER_ID")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+UPDATE "SEAT" SET "SCHEDULE_ID" = @p5, "SEAT_NUMBER" = @p6, "IS_AVAILABLE" = @p7
+WHERE "Id" = @p8;
+2026-08-12 17:14:21 [INF] Executed DbCommand (4ms) [Parameters=[@p9='?' (DbType = Int64), @p10='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "BOOKING_SEAT" ("BOOKING_ID", "SEAT_ID")
+VALUES (@p9, @p10)
+RETURNING "Id";
+2026-08-12 17:14:21 [INF] Booking berhasil dibuat: booking 4, user 1, 1 kursi
+2026-08-12 17:14:21 [INF] Executed DbCommand (6ms) [Parameters=[@__id_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT t0."Id", t0."SCHEDULE_ID", t0."STATUS", t0."TOTAL_PRICE", t0."TOTAL_TICKETS", t0."USER_ID", t0."Id0", t0."MOVIE_ID", t0."PRICE", t0."START_TIME", t0."THEATER_ID", t0."Id1", t0."DESCRIPTION", t0."DURATION", t0."TITLE", t0."Id2", t0."LOCATION", t0."THEATER_NAME", t1."Id", t1."BOOKING_ID", t1."SEAT_ID", t1."Id0", t1."SCHEDULE_ID", t1."SEAT_NUMBER", t1."IS_AVAILABLE"
+FROM (
+    SELECT b."Id", b."SCHEDULE_ID", b."STATUS", b."TOTAL_PRICE", b."TOTAL_TICKETS", b."USER_ID", s."Id" AS "Id0", s."MOVIE_ID", s."PRICE", s."START_TIME", s."THEATER_ID", m."Id" AS "Id1", m."DESCRIPTION", m."DURATION", m."TITLE", t."Id" AS "Id2", t."LOCATION", t."THEATER_NAME"
+    FROM "BOOKING" AS b
+    INNER JOIN "SCHEDULE" AS s ON b."SCHEDULE_ID" = s."Id"
+    INNER JOIN "MOVIE" AS m ON s."MOVIE_ID" = m."Id"
+    INNER JOIN "THEATER" AS t ON s."THEATER_ID" = t."Id"
+    WHERE b."Id" = @__id_0
+    LIMIT 1
+) AS t0
+LEFT JOIN (
+    SELECT b0."Id", b0."BOOKING_ID", b0."SEAT_ID", s0."Id" AS "Id0", s0."SCHEDULE_ID", s0."SEAT_NUMBER", s0."IS_AVAILABLE"
+    FROM "BOOKING_SEAT" AS b0
+    INNER JOIN "SEAT" AS s0 ON b0."SEAT_ID" = s0."Id"
+) AS t1 ON t0."Id" = t1."BOOKING_ID"
+ORDER BY t0."Id", t0."Id0", t0."Id1", t0."Id2", t1."Id"
+2026-08-12 17:14:21 [INF] Executing CreatedResult, writing value of type 'CineBookApplication.DTOs.BookingDetailResponse'.
+2026-08-12 17:14:21 [INF] Executed action CineBookApplication.Controllers.BookingsController.CreateBooking (CineBookApplication) in 928.8786ms
+2026-08-12 17:14:21 [INF] Executed endpoint 'CineBookApplication.Controllers.BookingsController.CreateBooking (CineBookApplication)'
+2026-08-12 17:14:21 [INF] Request finished HTTP/1.1 POST http://localhost:5134/api/bookings - 201 null application/json; charset=utf-8 1026.8311ms
+2026-08-12 17:14:52 [INF] Request starting HTTP/1.1 POST http://localhost:5134/api/bookings - application/json 96
+2026-08-12 17:14:52 [INF] Executing endpoint 'CineBookApplication.Controllers.BookingsController.CreateBooking (CineBookApplication)'
+2026-08-12 17:14:52 [INF] Route matched with {action = "CreateBooking", controller = "Bookings"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateBooking(CineBookApplication.DTOs.CreateBookingRequest) on controller CineBookApplication.Controllers.BookingsController (CineBookApplication).
+2026-08-12 17:14:52 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."SCHEDULE_ID", s."SEAT_NUMBER", s."IS_AVAILABLE"
+FROM "SEAT" AS s
+2026-08-12 17:14:52 [WRN] Kursi A4 sudah dipesan, percobaan booking oleh user 1
+2026-08-12 17:14:52 [INF] Executing ConflictObjectResult, writing value of type '<>f__AnonymousType0`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-08-12 17:14:52 [INF] Executed action CineBookApplication.Controllers.BookingsController.CreateBooking (CineBookApplication) in 58.0988ms
+2026-08-12 17:14:52 [INF] Executed endpoint 'CineBookApplication.Controllers.BookingsController.CreateBooking (CineBookApplication)'
+2026-08-12 17:14:52 [INF] Request finished HTTP/1.1 POST http://localhost:5134/api/bookings - 409 null application/json; charset=utf-8 71.5331ms
+2026-08-12 17:15:06 [INF] Request starting HTTP/1.1 POST http://localhost:5134/api/bookings - application/json 96
+2026-08-12 17:15:06 [INF] Executing endpoint 'CineBookApplication.Controllers.BookingsController.CreateBooking (CineBookApplication)'
+2026-08-12 17:15:06 [INF] Route matched with {action = "CreateBooking", controller = "Bookings"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateBooking(CineBookApplication.DTOs.CreateBookingRequest) on controller CineBookApplication.Controllers.BookingsController (CineBookApplication).
+2026-08-12 17:15:06 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."SCHEDULE_ID", s."SEAT_NUMBER", s."IS_AVAILABLE"
+FROM "SEAT" AS s
+2026-08-12 17:15:06 [ERR] Failed executing DbCommand (6ms) [Parameters=[@p0='?' (DbType = Int64), @p1='?', @p2='?' (DbType = Decimal), @p3='?' (DbType = Int32), @p4='?' (DbType = Int64), @p8='?' (DbType = Int64), @p5='?' (DbType = Int64), @p6='?', @p7='?' (DbType = Boolean)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "BOOKING" ("SCHEDULE_ID", "STATUS", "TOTAL_PRICE", "TOTAL_TICKETS", "USER_ID")
+VALUES (@p0, @p1, @p2, @p3, @p4)
+RETURNING "Id";
+UPDATE "SEAT" SET "SCHEDULE_ID" = @p5, "SEAT_NUMBER" = @p6, "IS_AVAILABLE" = @p7
+WHERE "Id" = @p8;
+2026-08-12 17:15:06 [ERR] An exception occurred in the database while saving changes for context type 'CineBookApplication.Data.CineBookDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23503: insert or update on table "BOOKING" violates foreign key constraint "FK_BOOKING_SCHEDULE_SCHEDULE_ID"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "BOOKING" violates foreign key constraint "FK_BOOKING_SCHEDULE_SCHEDULE_ID"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: BOOKING
+    ConstraintName: FK_BOOKING_SCHEDULE_SCHEDULE_ID
+    File: ri_triggers.c
+    Line: 2783
+    Routine: ri_ReportViolation
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23503: insert or update on table "BOOKING" violates foreign key constraint "FK_BOOKING_SCHEDULE_SCHEDULE_ID"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "BOOKING" violates foreign key constraint "FK_BOOKING_SCHEDULE_SCHEDULE_ID"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: BOOKING
+    ConstraintName: FK_BOOKING_SCHEDULE_SCHEDULE_ID
+    File: ri_triggers.c
+    Line: 2783
+    Routine: ri_ReportViolation
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-08-12 17:15:06 [ERR] Booking gagal untuk user 1
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Npgsql.PostgresException (0x80004005): 23503: insert or update on table "BOOKING" violates foreign key constraint "FK_BOOKING_SCHEDULE_SCHEDULE_ID"
+
+DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource<TResult>.GetResult(Int16 token)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+  Exception data:
+    Severity: ERROR
+    SqlState: 23503
+    MessageText: insert or update on table "BOOKING" violates foreign key constraint "FK_BOOKING_SCHEDULE_SCHEDULE_ID"
+    Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+    SchemaName: public
+    TableName: BOOKING
+    ConstraintName: FK_BOOKING_SCHEDULE_SCHEDULE_ID
+    File: ri_triggers.c
+    Line: 2783
+    Routine: ri_ReportViolation
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at CineBookApplication.Repositories.Repository`1.SaveChangesAsync() in C:\training\cinebook\CineBookApp\CineBookApplication\Repositories\Repository.cs:line 54
+   at CineBookApplication.Services.BookingService.CreateAsync(CreateBookingRequest request, Int64 userId) in C:\training\cinebook\CineBookApp\CineBookApplication\Services\BookingService.cs:line 105
+2026-08-12 17:15:06 [INF] Executed action CineBookApplication.Controllers.BookingsController.CreateBooking (CineBookApplication) in 124.036ms
+2026-08-12 17:15:06 [INF] Executed endpoint 'CineBookApplication.Controllers.BookingsController.CreateBooking (CineBookApplication)'
+2026-08-12 17:15:06 [INF] Request finished HTTP/1.1 POST http://localhost:5134/api/bookings - 500 null application/json; charset=utf-8 178.4629ms

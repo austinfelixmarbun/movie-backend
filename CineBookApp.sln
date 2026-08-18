@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37516.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineBookApplication", "CineBookApplication\CineBookApplication.csproj", "{AA5BD3A3-F53C-43D9-BFED-D2C3185E13E8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AA5BD3A3-F53C-43D9-BFED-D2C3185E13E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA5BD3A3-F53C-43D9-BFED-D2C3185E13E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA5BD3A3-F53C-43D9-BFED-D2C3185E13E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA5BD3A3-F53C-43D9-BFED-D2C3185E13E8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7437D231-09DA-44D5-B1AA-B19EDA180F85}
+	EndGlobalSection
+EndGlobal
